@@ -1,55 +1,134 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Research Projects</title>
-    <meta name="description" content="A simple portal for related research project pages.">
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
-    <header class="hero">
-      <div class="container">
-        <p class="eyebrow">Research Projects</p>
-        <h1>LLM Efficiency</h1>
-        <p class="subtitle">
-          A collection of research projects on making language models more efficient.
-        </p>
-      </div>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Zhiyuan Wang is a Computer Science Ph.D. student at UC Santa Barbara, researching efficient LLM architectures, inference, attention, and GPU optimization.">
+  <meta property="og:title" content="Zhiyuan Wang — Research & Engineering">
+  <meta property="og:description" content="Efficient language models, thoughtful systems. Computer Science at UC Santa Barbara.">
+  <meta property="og:type" content="website">
+  <title>Zhiyuan Wang — Research & Engineering</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem('zw-home-theme'); } catch {}
+      document.documentElement.dataset.theme = theme === 'light' || theme === 'dark'
+        ? theme : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="header">
+      <nav aria-label="Main navigation">
+        <a href="#publications">Publications</a>
+        <a href="#experience">Experience</a>
+        <a href="mailto:zwang796@ucsb.edu">Contact</a>
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+          <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14A8.5 8.5 0 0 1 10 3.5 8.5 8.5 0 1 0 20.5 14Z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+        </button>
+      </nav>
     </header>
 
-    <main>
-      <section class="section">
-        <div class="container">
-          <div class="section-heading">
-            <h2>Projects</h2>
+    <main id="main">
+      <section class="hero" aria-labelledby="name">
+        <div class="intro">
+          <h1 id="name">Zhiyuan Wang</h1>
+          <p class="bio">I’m a Ph.D. student in Computer Science at UC Santa Barbara, advised by Professor <a href="https://sites.cs.ucsb.edu/~xyan/" target="_blank" rel="noopener noreferrer">Xifeng Yan</a>. My current research focuses on efficient large language model architectures and inference methods to reduce compute and memory costs.</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:zwang796@ucsb.edu"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></a>
+            <a class="contact-link" href="https://github.com/zywang624" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7m12 5v-3.4a3 3 0 0 0-.8-2.3c2.7-.3 5.5-1.3 5.5-6a4.7 4.7 0 0 0-1.3-3.3 4.3 4.3 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.8 11.8 0 0 0-6.2 0C6.3 2.7 5.3 3 5.3 3a4.3 4.3 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.7 2.8 5.7 5.5 6a3 3 0 0 0-.8 2.3v3.4"/></svg>GitHub</a>
+            <a class="contact-link" href="https://scholar.google.com/citations?hl=en&amp;user=4TdiRMYAAAAJ" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6Z"/><path d="M6 11.5V17c4 3 8 3 12 0v-5.5M22 9v7"/></svg><span>Google Scholar</span></a>
+            <a class="contact-link" href="assets/zhiyuan-wang-resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span>Résumé</span></a>
           </div>
-
-          <article class="project-card">
-            <div class="project-meta">
-              <span>EMNLP 2026 Main Conference</span>
-              <span>Non-uniform token representation</span>
-            </div>
-            <h3>Token-Adaptive Representation for Attention</h3>
-            <p>
-              TAR studies whether representational capacity in attention needs to
-              be allocated uniformly across tokens, and evaluates learned
-              non-uniform allocation under matched average capacity budgets.
-            </p>
-            <div class="project-links">
-              <a class="button primary" href="https://zywang624.github.io/token-adaptive-representation/">Project Page</a>
-              <a class="button" href="https://arxiv.org/">Paper</a>
-              <a class="button" href="https://github.com/zywang624/token-adaptive-representation">Code</a>
-            </div>
-          </article>
         </div>
       </section>
-    </main>
 
-    <footer>
-      <div class="container">
-        <p>Updated August 29, 2026.</p>
-      </div>
-    </footer>
-  </body>
+      <section class="publications section" id="publications" aria-labelledby="publications-title">
+        <div class="section-heading">
+          <h2 id="publications-title">Publications</h2>
+          <span class="section-note">* Equal contribution</span>
+        </div>
+        <div class="paper-list">
+          <article class="paper paper-with-thumbnail">
+            <img class="paper-thumbnail" src="assets/dar-method.webp" width="600" height="223" alt="Standard attention uses the same KV dimensions at every position. DAR uses 1/4 of those dimensions for distant tokens and full dimensions for local tokens.">
+            <div>
+
+              <h3>Dual Dimensionality for Local and Global Attention</h3>
+              <p class="authors"><strong>Zhiyuan Wang</strong>, Xuan Luo, Sirui Zeng, and Xifeng Yan</p>
+              <div class="paper-meta"><span class="venue">NeurIPS 2026</span> <a class="paper-resource" href="https://zywang624.github.io/dar/" target="_blank" rel="noopener noreferrer" aria-label="Page for Dual Dimensionality for Local and Global Attention">[Page]</a></div>
+              <p class="paper-summary">DAR uses 1/4 of the KV dimensions for distant tokens while closely matching full-dimensional baselines in our experiments.</p>
+            </div>
+          </article>
+          <article class="paper">
+
+            <h3>Prefill Does Not Need the Full FFN</h3>
+            <p class="authors"><strong>Zhiyuan Wang</strong>, Xuan Luo, Sirui Zeng, and Xifeng Yan</p>
+              <div class="paper-meta"><span class="venue review">Under review · ICLR 2027</span> <a class="paper-resource" href="https://arxiv.org/pdf/2612.10178" target="_blank" rel="noopener noreferrer" aria-label="PDF for Prefill Does Not Need the Full FFN">[PDF]</a></div>
+          </article>
+          <article class="paper">
+
+            <h3>KVPath: Connecting Key-Value Representations Across Transformer Layers</h3>
+            <p class="authors">Xuan Luo, <strong>Zhiyuan Wang</strong>, Hanzhong Cao, and Xifeng Yan</p>
+              <div class="paper-meta"><span class="venue review">Under review · ICLR 2027</span></div>
+          </article>
+          <article class="paper">
+
+            <h3>CalibQuant: 1-Bit KV Cache Quantization for Multimodal LLMs</h3>
+            <p class="authors">Insu Han*, Zeliang Zhang*, <strong>Zhiyuan Wang*</strong>, Yifan Zhu*, Susan Liang, Jiani Liu, Haiting Lin, Mingjie Zhao, Chenliang Xu, Kun Wan, and Wentian Zhao</p>
+              <div class="paper-meta"><span class="venue">ICML 2025 · LCFM Workshop</span> <a class="paper-resource" href="https://arxiv.org/pdf/2502.14882" target="_blank" rel="noopener noreferrer" aria-label="PDF for CalibQuant: 1-Bit KV Cache Quantization for Multimodal LLMs">[PDF]</a></div>
+          </article>
+          <article class="paper">
+
+            <h3>Harnessing the Computation Redundancy in ViTs to Boost Adversarial Transferability</h3>
+            <p class="authors">Jiani Liu*, <strong>Zhiyuan Wang*</strong>, Zeliang Zhang*, Chao Huang, Susan Liang, Yunlong Tang, and Chenliang Xu</p>
+              <div class="paper-meta"><span class="venue">NeurIPS 2025</span> <a class="paper-resource" href="https://arxiv.org/pdf/2504.10804" target="_blank" rel="noopener noreferrer" aria-label="PDF for Harnessing the Computation Redundancy in ViTs to Boost Adversarial Transferability">[PDF]</a></div>
+          </article>
+        </div>
+        <details class="earlier-work">
+          <summary><span>Earlier publications</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></summary>
+          <div class="paper-list">
+            <article class="paper"><h3>Diversifying the High-Level Features for Better Adversarial Transferability</h3><p class="authors"><strong>Zhiyuan Wang*</strong>, Zeliang Zhang*, Siyuan Liang, and Xiaosen Wang</p>
+              <div class="paper-meta"><span class="venue">BMVC 2023 · Oral</span> <a class="paper-resource" href="https://arxiv.org/pdf/2304.10136" target="_blank" rel="noopener noreferrer" aria-label="PDF for Diversifying the High-Level Features for Better Adversarial Transferability">[PDF]</a></div></article>
+            <article class="paper"><h3>High-Performance Tensor Learning Primitives Using GPU Tensor Cores</h3><p class="authors">Xiao-Yang Liu*, Zeliang Zhang*, <strong>Zhiyuan Wang</strong>, Han Lu, Xiaodong Wang, and Anwar Walid</p>
+              <div class="paper-meta"><span class="venue">IEEE Transactions on Computers · 2022</span></div></article>
+          </div>
+        </details>
+      </section>
+
+      <section class="section" id="experience" aria-labelledby="experience-title">
+        <div class="section-heading"><h2 id="experience-title">Experience</h2></div>
+        <div class="experience-grid">
+          <div class="experience-group">
+            <h3 class="group-label">Research</h3>
+            <article class="timeline-item"><div class="timeline-heading"><h4>UC Santa Barbara</h4><span class="date">Dec 2025 — Present</span></div><p class="position">Graduate Researcher</p><p class="timeline-description">Efficient LLM architectures, attention, and inference.</p></article>
+            <article class="timeline-item"><div class="timeline-heading"><h4>University of Rochester</h4><span class="date">Dec 2024 — Jul 2025</span></div><p class="position">Research Assistant</p><p class="timeline-description">MLLM KV cache quantization / Adversarial transferability</p></article>
+            <article class="timeline-item"><div class="timeline-heading"><h4>Microsoft Research Asia</h4><span class="date">Jan — Apr 2022</span></div><p class="position">Research Intern</p><p class="timeline-description">GPU-accelerated scientific computing with CUDA and MPI.</p></article>
+            <article class="timeline-item"><div class="timeline-heading"><h4>Columbia University</h4><span class="date">Jun — Sep 2021</span></div><p class="position">Research Assistant · Remote</p><p class="timeline-description">Tensor learning primitives using GPU Tensor Cores.</p></article>
+          </div>
+          <div class="experience-group industry">
+            <h3 class="group-label">Engineering</h3>
+            <article class="timeline-item"><div class="timeline-heading"><h4>TikTok</h4><span class="date">Jan — Mar 2026</span></div><p class="position">Intern · Monetization Capital Platform</p></article>
+            <article class="timeline-item"><div class="timeline-heading"><h4>TikTok</h4><span class="date">Jun — Sep 2025</span></div><p class="position">Intern · Monetization Capital Platform</p></article>
+            <article class="timeline-item"><div class="timeline-heading"><h4>ByteDance</h4><span class="date">Jul 2022 — Jul 2024</span></div><p class="position">Software Engineer · Global Payment</p></article>
+            <article class="timeline-item"><div class="timeline-heading"><h4>ByteDance</h4><span class="date">Apr — Jun 2022</span></div><p class="position">Intern · Global Payment</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section education" id="education" aria-labelledby="education-title">
+        <div class="section-heading"><h2 id="education-title">Education</h2></div>
+        <div class="education-row"><div><h3>University of California, Santa Barbara</h3><p>Ph.D. in Computer Science</p></div><span class="date">Sep 2026 — Present</span></div>
+        <div class="education-row"><div><h3>University of California, Santa Barbara</h3><p>M.S. in Computer Science</p></div><span class="date">Sep 2024 — Sep 2026</span></div>
+        <div class="education-row"><div><h3>Huazhong University of Science and Technology</h3><p>B.S. in Computer Science</p></div><span class="date">Sep 2018 — Jun 2022</span></div>
+      </section>
+    </main>
+    <footer><span>© <span id="year">2026</span> Zhiyuan Wang</span><a href="#">Back to top</a></footer>
+  </div>
+</body>
 </html>
